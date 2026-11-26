@@ -4,14 +4,16 @@ public class SkrzyniaBiegów extends Komponent{
     int aktualnyBieg;
     int iloscBiegow;
 
+
+
     public SkrzyniaBiegów(String producent, String model, int iloscBiegow) {
         super(producent, model);
         this.aktualnyBieg = 1;
         this.iloscBiegow = iloscBiegow;
     }
-    void zwiekszBieg(){
+    void zwiekszBieg(Sprzęgło car){
         int up = aktualnyBieg + 1;
-        if(up <= iloscBiegow)
+        if(up <= iloscBiegow && car.stanSprzegla )
             aktualnyBieg = up;
     }
     void zmniejszBieg(){

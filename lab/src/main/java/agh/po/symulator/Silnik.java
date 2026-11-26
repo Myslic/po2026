@@ -15,4 +15,8 @@ public class Silnik extends Komponent{
     void zatrzymaj(){
         obroty = 0;
     }
+    void zwieksz(){
+
+    }
+
 }

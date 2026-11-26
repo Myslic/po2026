@@ -4,6 +4,7 @@ public class Samochód {
     Silnik silnik;
     SkrzyniaBiegów skrzynia;
     Pozycja pozycja;
+    Sprzęgło sprzeglo;
     void wlacz(){
         silnik.uruchom();
     }
@@ -21,7 +22,9 @@ public class Samochód {
         Samochód car = new Samochód();
         car.silnik = new Silnik("VW", "V8", 9000);
         car.skrzynia = new SkrzyniaBiegów("VW", "DSG", 7);
+        car.sprzeglo = new Sprzęgło("VW","3GD");
         car.pozycja = new Pozycja(2.5, 3.2);
+        car.skrzynia.zwiekszBieg(car.sprzeglo);
 
     }
 

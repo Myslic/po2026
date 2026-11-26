@@ -5,6 +5,7 @@ public class Sprzęgło extends Komponent{
 
     public Sprzęgło(String producent, String model) {
         super(producent, model);
+        this.stanSprzegla = false;
     }
 
     void wcisnij(){

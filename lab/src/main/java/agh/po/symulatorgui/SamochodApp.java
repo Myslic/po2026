@@ -10,7 +10,7 @@ import java.io.IOException;
 public class SamochodApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(SamochodApp.class.getResource("samochod-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(SamochodApp.class.getResource("/agh.po.symulatorgui/samochod-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Symulator samochodu");
         stage.setScene(scene);

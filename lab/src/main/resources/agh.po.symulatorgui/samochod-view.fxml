@@ -134,10 +134,9 @@
     <center>
         <Pane fx:id="mapPane" style="-fx-background-color: #4CAF50;" BorderPane.alignment="CENTER">
             <children>
-                <ImageView fx:id="carImageView" fitHeight="70.0" fitWidth="120.0" layoutX="0.0" layoutY="0.0" pickOnBounds="true" preserveRatio="true" scaleX="-1.0">
-                    <image>
-                        <Image url="@car.png" />
-                    </image>
+                <ImageView fx:id="carImageView" fitHeight="70.0" fitWidth="120.0" layoutX="0.0" layoutY="0.0"
+                           pickOnBounds="true" preserveRatio="true" scaleX="-1.0">
+                    <Image url="@car.png"/>
                 </ImageView>
             </children>
         </Pane>

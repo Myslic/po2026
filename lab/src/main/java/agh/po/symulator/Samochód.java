@@ -24,6 +24,7 @@ public class Samochód {
         car.skrzynia = new SkrzyniaBiegów("VW", "DSG", 7);
         car.sprzeglo = new Sprzęgło("VW","3GD");
         car.pozycja = new Pozycja(2.5, 3.2);
+        car.sprzeglo.wcisnij();
         car.skrzynia.zwiekszBieg(car.sprzeglo);
 
     }

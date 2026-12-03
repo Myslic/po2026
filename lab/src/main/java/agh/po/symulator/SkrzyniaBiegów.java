@@ -16,9 +16,9 @@ public class SkrzyniaBiegów extends Komponent{
         if(up <= iloscBiegow && car.stanSprzegla )
             aktualnyBieg = up;
     }
-    void zmniejszBieg(){
+    void zmniejszBieg(Sprzęgło car){
         int down = aktualnyBieg - 1;
-        if(down >= 1)
+        if(down > 1 && car.stanSprzegla)
             aktualnyBieg = down;
     }
     int getAktualnyBieg(){

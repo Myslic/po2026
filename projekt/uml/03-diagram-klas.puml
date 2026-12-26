@@ -1,0 +1,103 @@
+@startuml
+enum TypRzedu {
+  BLISKIE_STARCIE
+  DALEKI_ZASIEG
+  OBLEZENIE
+}
+
+enum FazaTury {
+  AKCJA_I_REKRUTACJA
+  KONIEC_GRY
+}
+
+interface EfektKarty {
+  + wykonaj(silnik: SilnikGry, wlasciciel: Gracz, zrodlo: KartaJednostki): void
+  + getOpis(): String
+}
+
+class BrakEfektu implements EfektKarty
+class EfektWiezi implements EfektKarty
+class EfektMedyka implements EfektKarty
+class EfektRoguDowodcy implements EfektKarty
+class EfektMrozu implements EfektKarty
+
+abstract class Karta {
+  - nazwa: String
+  - kosztRekrutacji: int
+  - wartoscZlota: int
+  + getNazwa(): String
+  + getKosztRekrutacji(): int
+  + getWartoscZlota(): int
+  + {abstract} kopiuj(): Karta
+}
+
+class KartaJednostki extends Karta {
+  - bazowaSila: int
+  - mnoznik: int
+  - oslabionaMrozem: boolean
+  - typRzedu: TypRzedu
+  - efekt: EfektKarty
+  + getAktualnaSila(): int
+  + aktywujEfekt(silnik: SilnikGry, wlasciciel: Gracz): void
+}
+
+class Talia {
+  - stosDobierania: List<KartaJednostki>
+  - reka: List<KartaJednostki>
+  - stosOdrzuconych: List<KartaJednostki>
+  + dobierz(ilosc: int): void
+  + odrzucReke(): void
+  + dodajDoOdrzuconych(karta: KartaJednostki): void
+}
+
+class Rzad {
+  - typ: TypRzedu
+  - karty: List<KartaJednostki>
+  - rogDowodcyAktywny: boolean
+  - mrozAktywny: boolean
+  + obliczSumePunktow(): int
+  + wyczysc(): List<KartaJednostki>
+}
+
+class PlanszaGracza {
+  - rzedy: Map<TypRzedu, Rzad>
+  + polozKarte(karta: KartaJednostki): void
+  + obliczCalkowitaSile(): int
+}
+
+class Gracz {
+  - nazwa: String
+  - talia: Talia
+  - plansza: PlanszaGracza
+  - dostepneZloto: int
+  - wygraneRundy: int
+  - spasowal: boolean
+}
+
+class FabrykaKart {
+  + {static} stworzTalieStartowa(): List<KartaJednostki>
+  + {static} stworzPuleTawerny(): List<KartaJednostki>
+}
+
+class SilnikGry {
+  - gracz1: Gracz
+  - gracz2: Gracz
+  - aktywnyGracz: Gracz
+  - taliaTawerny: List<KartaJednostki>
+  - odkrytaTawerna: List<KartaJednostki>
+  - faza: FazaTury
+  + zagrajKarteZReki(indeks: int): void
+  + kupKarteZTawerny(indeks: int): boolean
+  + zakonczTure(): void
+  + spasuj(): void
+}
+
+KartaJednostki o-- EfektKarty
+Talia *-- KartaJednostki
+PlanszaGracza *-- Rzad
+Rzad o-- KartaJednostki
+Gracz *-- Talia
+Gracz *-- PlanszaGracza
+SilnikGry *-- Gracz
+SilnikGry ..> FabrykaKart : używa
+@enduml
